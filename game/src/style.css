@@ -1,0 +1,233 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #0b0e1a;
+  height: 100%;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+#stage {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #141a30;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.8);
+}
+
+#scene {
+  display: block;
+  width: 1280px;
+  height: 720px;
+  cursor: default;
+}
+
+#hoverLabel {
+  position: absolute;
+  pointer-events: none;
+  display: none;
+  background: rgba(10, 12, 26, 0.88);
+  color: #f4d98c;
+  border: 1px solid #8a6d3b;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 14px;
+  font-style: italic;
+  white-space: nowrap;
+  z-index: 5;
+}
+
+#dialogue {
+  position: absolute;
+  left: 90px;
+  right: 90px;
+  bottom: 118px;
+  min-height: 86px;
+  background: linear-gradient(180deg, rgba(16, 20, 40, 0.94), rgba(10, 12, 26, 0.96));
+  border: 1px solid #8a6d3b;
+  border-radius: 8px;
+  padding: 12px 20px 10px;
+  color: #f2ead2;
+  z-index: 6;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+}
+
+#dialogue.hidden { display: none; }
+
+#speaker {
+  color: #f4d98c;
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+#line {
+  font-size: 19px;
+  line-height: 1.45;
+  font-style: italic;
+}
+
+#hint {
+  text-align: right;
+  font-size: 12px;
+  color: #9a8f6d;
+  margin-top: 4px;
+}
+
+#inventory {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 22px;
+  background: linear-gradient(180deg, rgba(20, 16, 10, 0.92), rgba(12, 9, 5, 0.97));
+  border-top: 2px solid #6b5322;
+  z-index: 6;
+}
+
+#invTitle {
+  color: #c9a86a;
+  font-size: 12px;
+  letter-spacing: 2px;
+  width: 92px;
+  line-height: 1.5;
+}
+
+#slots {
+  display: flex;
+  gap: 10px;
+}
+
+.slot {
+  width: 72px;
+  height: 72px;
+  border: 1px solid #6b5322;
+  border-radius: 6px;
+  background: rgba(255, 244, 214, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #f2ead2;
+  padding: 4px;
+}
+
+.slot.empty {
+  border-style: dashed;
+  opacity: 0.35;
+  cursor: default;
+}
+
+.slot.selected {
+  border-color: #ffd97a;
+  box-shadow: 0 0 0 2px #ffd97a, 0 0 18px rgba(255, 217, 122, 0.45);
+  background: rgba(255, 217, 122, 0.14);
+}
+
+.slot svg { width: 34px; height: 34px; }
+
+.slot .itemName {
+  font-size: 11px;
+  margin-top: 3px;
+  text-align: center;
+  line-height: 1.1;
+}
+
+#objective {
+  flex: 1;
+  color: #d8cba6;
+  font-size: 15px;
+  font-style: italic;
+  text-align: right;
+  line-height: 1.4;
+}
+
+#ending {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 7, 18, 0.55);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 112px;
+  z-index: 8;
+}
+
+#ending.hidden { display: none; }
+
+#endingCard {
+  max-width: 640px;
+  background: linear-gradient(180deg, #1a2038, #0e1226);
+  border: 1px solid #c9a86a;
+  border-radius: 10px;
+  padding: 34px 44px;
+  text-align: center;
+  color: #f2ead2;
+  box-shadow: 0 10px 50px rgba(0, 0, 0, 0.8);
+}
+
+#endingCard h1 {
+  color: #ffd97a;
+  font-size: 28px;
+  margin: 0 0 14px;
+  font-weight: normal;
+}
+
+#endingCard p { font-size: 18px; line-height: 1.6; }
+
+#endingSub {
+  color: #c9a86a;
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+#againBtn {
+  margin-top: 10px;
+  background: #c9a86a;
+  color: #14100a;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 26px;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#againBtn:hover { background: #ffd97a; }
+
+#titleCard {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  pointer-events: none;
+  z-index: 4;
+}
+
+#gameTitle {
+  display: block;
+  color: rgba(244, 217, 140, 0.92);
+  font-size: 15px;
+  letter-spacing: 7px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+
+#gameSub {
+  display: block;
+  color: rgba(216, 203, 166, 0.75);
+  font-size: 12px;
+  font-style: italic;
+  margin-top: 2px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+}

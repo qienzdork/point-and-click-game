@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Last Lighthouse — a point and click tale</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="src/style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<div id="stage">
+  <canvas id="scene" width="1280" height="720"></canvas>
+  <div id="hoverLabel"></div>
+  <div id="dialogue" class="hidden">
+    <div id="speaker">ELARA</div>
+    <div id="line"></div>
+    <div id="hint">click to continue &#9656;</div>
+  </div>
+  <div id="inventory">
+    <div id="invTitle">ELARA&rsquo;S POCKETS</div>
+    <div id="slots"></div>
+    <div id="objective">Light the lamp before the storm takes the ship.</div>
+  </div>
+  <div id="ending" class="hidden">
+    <div id="endingCard">
+      <h1>The beam sweeps the storm.</h1>
+      <p id="endingText">Far below, the little ship turns her bow toward the light and
+      comes home. Elara watches until the rain thins and the sea goes quiet.
+      Tomorrow the lighthouse is decommissioned &mdash; but tonight, it did
+      what lighthouses do.</p>
+      <p id="endingSub">THE LAST LIGHTHOUSE &mdash; thank you for playing.</p>
+      <button id="againBtn" type="button">Play again</button>
+    </div>
+  </div>
+  <div id="titleCard">
+    <span id="gameTitle">THE LAST LIGHTHOUSE</span>
+    <span id="gameSub">a point &amp; click tale &middot; click to walk, click things to use them</span>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
